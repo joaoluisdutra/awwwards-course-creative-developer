@@ -1,0 +1,102 @@
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#about">Creative Developer Project</a></li>
+            <li><a href="#services">Linguagens</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section id="about" class="about">
+        <div class="empty"></div>
+        <article>
+            <div class="title">
+                <h1>Awwwards Creative Developer Project</h1>
+            </div>
+            <div class="description">
+                <p>Este projeto explora os fundamentos do desenvolvimento web com HTML, CSS e JavaScript. Construindo um site dinâmico do zero, com animações e elementos interativos.
+                    
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section id="services" class="service service-html sticky">
+        <article>
+            <figure>
+                <img src="/assets/diamond.png" alt="" width="200">
+            </figure>
+            <div class="text">
+                <h2>HTML</h2>
+                <p>HTML, que significa HyperText Markup Language (Linguagem de Marcação de Hipertexto), é a linguagem fundamental usada para estruturar e criar a base de páginas web. Ele organiza o conteúdo, como textos, imagens, links e vídeos, definindo o "esqueleto" que os navegadores interpretam para exibir o site ao usuário.
+                </p>
+                <a href="https://pt.wikipedia.org/wiki/HTML">More about HTML</a>
+            </div>
+        </article>
+    </section>
+
+    <section class="service service-css sticky">
+        <article>
+            <figure><img src="/assets/triangle.png" alt="" width="200"></figure>
+            <div class="text">
+                <h2>CSS</h2>
+                <p>CSS (Cascading Style Sheets) é uma linguagem de estilo fundamental para a web, usada para definir a apresentação visual de documentos estruturados em HTML ou XML. Ela controla layouts, cores, fontes, espaçamentos e animações, separando o conteúdo da estética. O CSS é padronizado pela W3C e funciona em camadas (cascata).
+                </p>
+                <a href="https://pt.wikipedia.org/wiki/CSS">More about CSS</a>
+            </div>
+        </article>
+    </section>
+
+
+    <section class="service service-js sticky">
+        <article>
+            <figure><img src="/assets/octagon.png" alt="" width="200"></figure>
+            <div class="text">
+                <h2>JS</h2>
+                <p>JavaScript é uma linguagem de programação interpretada estruturada, de script em alto nível com tipagem dinâmica fraca e multiparadigma. Juntamente com HTML e CSS, o JavaScript é uma das três principais tecnologias da World Wide Web.
+                </p>
+                <a href="https://pt.wikipedia.org/wiki/JavaScript">More about JS</a>
+            </div>
+        </article>
+    </section>
+
+
+    <section id="contact" class="contact full-screen">
+        <a href="mailto:joaoluisdutrra@gmail.com">joaoluisdutrra@gmail.com</a>
+    </section>
+
+    <script>
+        let emptyElement = document.querySelector('.about .empty');
+        let titleElement = document.querySelector('.about .title');
+
+
+        let figureElements = document.querySelectorAll('.service figure');
+
+        window.addEventListener('mousemove', handleMouseMove);
+        function handleMouseMove(event) {
+            emptyElement.style.flexBasis = event.clientX + 'px';
+            titleElement.style.flexBasis = event.clientY / 2 + 'px';
+
+            figureElements.forEach(function (element) {
+                element.style.flexBasis = window.innerWidth - event.clientX + 'px';
+            });
+        }
+    </script>
+</body>
+
+</html>
